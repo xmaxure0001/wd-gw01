@@ -1,0 +1,992 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>文兜 · AI 编标平台 | 文兜智写（标准版/企业版）· 文兜标匠（专业版/行业版）</title>
+<meta name="description" content="文兜 AI 编标平台——四款产品覆盖个人到行业。文兜智写（标准版/企业版）高效写标书，文兜标匠（专业版/行业版）专攻 AI 智能评标适配，让你的标书被 AI 读懂、被评委打分。" />
+<style>
+  :root {
+    --primary: #4F46E5;
+    --primary-600: #4338CA;
+    --primary-700: #3730A3;
+    /* 文兜智写 子品牌色：靛蓝 */
+    --zx: #4F46E5;
+    --zx-2: #6366F1;
+    --zx-soft: #EEF2FF;
+    /* 文兜标匠 子品牌色：青绿（机器友好/评分通过） */
+    --bj: #0D9488;
+    --bj-2: #06B6D4;
+    --bj-soft: #ECFEFF;
+    --ink: #0F172A;
+    --ink-2: #1E293B;
+    --muted: #64748B;
+    --muted-2: #94A3B8;
+    --line: #E2E8F0;
+    --bg: #FFFFFF;
+    --bg-soft: #F8FAFC;
+    --radius: 18px;
+    --radius-sm: 12px;
+    --shadow-sm: 0 1px 3px rgba(15,23,42,.08), 0 1px 2px rgba(15,23,42,.04);
+    --shadow: 0 10px 30px -12px rgba(79,70,229,.25), 0 4px 12px -6px rgba(15,23,42,.10);
+    --shadow-lg: 0 30px 60px -20px rgba(79,70,229,.35);
+    --grad: linear-gradient(120deg, #4F46E5 0%, #6366F1 45%, #06B6D4 100%);
+    --grad-zx: linear-gradient(120deg, #4F46E5 0%, #6366F1 100%);
+    --grad-bj: linear-gradient(120deg, #0D9488 0%, #06B6D4 100%);
+    --grad-soft: linear-gradient(135deg, #EEF2FF 0%, #ECFEFF 100%);
+    --maxw: 1200px;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: "PingFang SC", "Microsoft YaHei", "Hiragino Sans GB", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    color: var(--ink); background: var(--bg); line-height: 1.6;
+    -webkit-font-smoothing: antialiased; overflow-x: hidden;
+  }
+  a { text-decoration: none; color: inherit; }
+  img { max-width: 100%; display: block; }
+  .wrap { max-width: var(--maxw); margin: 0 auto; padding: 0 24px; }
+  .grad-text { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .btn { display: inline-flex; align-items: center; gap: 8px; padding: 13px 26px; border-radius: 999px; font-weight: 600; font-size: 15px; cursor: pointer; transition: transform .2s ease, box-shadow .2s ease, background .2s ease; border: none; white-space: nowrap; }
+  .btn-primary { background: var(--grad); color: #fff; box-shadow: var(--shadow); }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: var(--shadow-lg); }
+  .btn-ghost { background: #fff; color: var(--primary-700); border: 1.5px solid var(--line); }
+  .btn-ghost:hover { border-color: var(--primary); transform: translateY(-2px); }
+  .btn-light { background: rgba(255,255,255,.16); color: #fff; border: 1px solid rgba(255,255,255,.4); backdrop-filter: blur(6px); }
+  .btn-light:hover { background: rgba(255,255,255,.26); transform: translateY(-2px); }
+  .btn-bj { background: var(--grad-bj); color: #fff; box-shadow: 0 10px 30px -12px rgba(13,148,136,.4); }
+  .btn-bj:hover { transform: translateY(-2px); }
+
+  /* NAV */
+  header.nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; transition: all .3s ease; background: rgba(255,255,255,0); }
+  header.nav.scrolled { background: rgba(255,255,255,.85); backdrop-filter: blur(14px); box-shadow: 0 1px 0 rgba(15,23,42,.06); }
+  .nav-inner { max-width: var(--maxw); margin: 0 auto; padding: 16px 24px; display: flex; align-items: center; justify-content: space-between; }
+  .logo { display: flex; align-items: center; gap: 11px; font-weight: 800; font-size: 20px; letter-spacing: .5px; }
+  .logo .mark { width: 38px; height: 38px; border-radius: 11px; background: var(--grad); display: grid; place-items: center; color: #fff; font-size: 19px; box-shadow: var(--shadow); }
+  .logo .sub { font-size: 11px; font-weight: 600; color: var(--muted); letter-spacing: 2px; display: block; margin-top: -4px; }
+  .nav-links { display: flex; align-items: center; gap: 26px; }
+  .nav-links a { font-size: 15px; font-weight: 500; color: var(--ink-2); transition: color .2s; }
+  .nav-links a:hover { color: var(--primary); }
+  .nav-cta { display: flex; align-items: center; gap: 12px; }
+  .menu-toggle { display: none; background: none; border: none; cursor: pointer; padding: 8px; }
+
+  /* HERO */
+  .hero { position: relative; padding: 150px 0 90px; background: radial-gradient(1100px 500px at 80% -10%, rgba(6,182,212,.18), transparent 60%), radial-gradient(900px 500px at 0% 0%, rgba(99,102,241,.22), transparent 55%), linear-gradient(180deg, #F5F7FF 0%, #FFFFFF 70%); overflow: hidden; }
+  .hero::after { content: ""; position: absolute; inset: 0; background-image: radial-gradient(rgba(79,70,229,.05) 1px, transparent 1px); background-size: 22px 22px; pointer-events: none; }
+  .hero-grid { position: relative; z-index: 2; display: grid; grid-template-columns: 1.05fr .95fr; gap: 50px; align-items: center; }
+  .pill { display: inline-flex; align-items: center; gap: 8px; background: #fff; border: 1px solid var(--line); border-radius: 999px; padding: 7px 14px; font-size: 13px; font-weight: 600; color: var(--primary-700); box-shadow: var(--shadow-sm); margin-bottom: 22px; }
+  .pill .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--bj-2); box-shadow: 0 0 0 4px rgba(6,182,212,.18); }
+  .hero h1 { font-size: clamp(34px, 5vw, 52px); line-height: 1.15; font-weight: 800; letter-spacing: -1px; color: var(--ink); }
+  .hero p.lead { margin: 22px 0 30px; font-size: 18px; color: var(--muted); max-width: 520px; }
+  .hero-actions { display: flex; gap: 14px; flex-wrap: wrap; }
+  .hero-meta { display: flex; gap: 26px; margin-top: 36px; flex-wrap: wrap; }
+  .hero-meta .m b { display: block; font-size: 22px; font-weight: 800; color: var(--primary-700); }
+  .hero-meta .m span { font-size: 13px; color: var(--muted); }
+
+  /* hero visual: two product lines */
+  .hero-visual { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .hv-card { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 20px; box-shadow: var(--shadow); }
+  .hv-card.zx { border-top: 4px solid var(--zx); }
+  .hv-card.bj { border-top: 4px solid var(--bj); }
+  .hv-card .tag { font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 999px; display: inline-block; margin-bottom: 10px; }
+  .hv-card.zx .tag { background: var(--zx-soft); color: var(--zx); }
+  .hv-card.bj .tag { background: var(--bj-soft); color: var(--bj); }
+  .hv-card h4 { font-size: 17px; margin-bottom: 6px; }
+  .hv-card p { font-size: 13px; color: var(--muted); }
+  .hv-card .mini { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 6px; }
+  .hv-card .mini span { font-size: 11px; background: var(--bg-soft); border: 1px solid var(--line); border-radius: 8px; padding: 3px 8px; color: var(--ink-2); }
+
+  /* STATS */
+  .stats { background: var(--ink); color: #fff; padding: 46px 0; }
+  .stats-grid { display: grid; grid-template-columns: repeat(5,1fr); gap: 18px; text-align: center; }
+  .stats-grid .s b { font-size: 30px; font-weight: 800; display: block; background: linear-gradient(120deg,#A5B4FC,#67E8F9); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .stats-grid .s span { font-size: 13px; color: #CBD5E1; }
+  .stats-grid .s { position: relative; }
+  .stats-grid .s:not(:last-child)::after { content:""; position:absolute; right:-9px; top:18%; height:64%; width:1px; background: rgba(255,255,255,.12); }
+
+  /* SECTION SHELL */
+  section.block { padding: 92px 0; }
+  .section-head { text-align: center; max-width: 760px; margin: 0 auto 52px; }
+  .eyebrow { display:inline-block; font-size: 13px; font-weight: 700; letter-spacing: 2px; color: var(--primary); text-transform: uppercase; margin-bottom: 12px; }
+  .section-head h2 { font-size: clamp(28px, 3.5vw, 40px); font-weight: 800; letter-spacing: -.5px; line-height: 1.2; }
+  .section-head p { margin-top: 16px; color: var(--muted); font-size: 17px; }
+
+  /* ===== PRODUCT MATRIX (4 versions) ===== */
+  .matrix { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+  .ver-card { background: #fff; border: 1.5px solid var(--line); border-radius: var(--radius); padding: 28px 24px; display: flex; flex-direction: column; transition: transform .25s, box-shadow .25s, border-color .25s; position: relative; overflow: hidden; }
+  .ver-card:hover { transform: translateY(-8px); box-shadow: var(--shadow-lg); }
+  .ver-card.zx { border-top: 4px solid var(--zx); }
+  .ver-card.bj { border-top: 4px solid var(--bj); }
+  .ver-card .line-tag { font-size: 12px; font-weight: 700; padding: 4px 12px; border-radius: 999px; align-self: flex-start; margin-bottom: 14px; }
+  .ver-card.zx .line-tag { background: var(--zx-soft); color: var(--zx); }
+  .ver-card.bj .line-tag { background: var(--bj-soft); color: var(--bj); }
+  .ver-card h3 { font-size: 21px; font-weight: 800; margin-bottom: 6px; }
+  .ver-card .role { font-size: 13px; color: var(--muted); margin-bottom: 16px; }
+  .ver-card .hl { font-size: 14px; font-weight: 600; color: var(--ink-2); background: var(--bg-soft); border-radius: 10px; padding: 11px 13px; margin-bottom: 16px; border-left: 3px solid var(--bj-2); }
+  .ver-card ul { list-style: none; display: grid; gap: 9px; margin-bottom: 20px; flex: 1; }
+  .ver-card ul li { display: flex; gap: 9px; align-items: flex-start; font-size: 13.5px; color: var(--ink-2); }
+  .ver-card ul li svg { flex: none; margin-top: 3px; }
+  .ver-card.zx ul li svg { color: var(--zx); }
+  .ver-card.bj ul li svg { color: var(--bj); }
+  .ver-card .deploy-pill { font-size: 12px; font-weight: 600; color: var(--muted); margin-bottom: 14px; display: flex; align-items: center; gap: 7px; }
+  .ver-card .vbtn { text-align: center; }
+  .ver-card.zx .vbtn .btn { background: var(--grad-zx); }
+  .ver-card.bj .vbtn .btn { background: var(--grad-bj); }
+
+  /* SERIES BANNER */
+  .series { border-radius: 24px; padding: 30px 36px; display: flex; align-items: center; gap: 24px; margin-bottom: 48px; flex-wrap: wrap; }
+  .series.zx { background: linear-gradient(120deg, #EEF2FF, #E0E7FF); }
+  .series.bj { background: linear-gradient(120deg, #ECFEFF, #CCFBF1); }
+  .series .badge { width: 64px; height: 64px; border-radius: 18px; display: grid; place-items: center; color: #fff; flex: none; box-shadow: var(--shadow); }
+  .series.zx .badge { background: var(--grad-zx); }
+  .series.bj .badge { background: var(--grad-bj); }
+  .series h3 { font-size: 26px; font-weight: 800; }
+  .series p { font-size: 15px; color: var(--muted); max-width: 760px; margin-top: 4px; }
+
+  /* module tabs */
+  .mod-tabs { display: flex; justify-content: center; gap: 10px; margin-bottom: 40px; flex-wrap: wrap; }
+  .mod-tab { padding: 11px 22px; border-radius: 999px; border: 1.5px solid var(--line); background:#fff; font-weight: 600; font-size: 15px; cursor: pointer; color: var(--ink-2); transition: all .2s; }
+  .mod-tab.active { background: var(--grad-zx); color:#fff; border-color: transparent; box-shadow: var(--shadow); }
+  .mod-panel { display: none; }
+  .mod-panel.active { display: block; animation: fade .35s ease; }
+  @keyframes fade { from { opacity:0; transform: translateY(10px);} to {opacity:1; transform:none;} }
+  .mod-content { display:grid; grid-template-columns: 1fr 1fr; gap: 44px; align-items: center; }
+  .mod-content .text h3 { font-size: 26px; font-weight: 800; margin-bottom: 14px; }
+  .mod-content .text p { color: var(--muted); font-size: 16px; margin-bottom: 22px; }
+  .feat-list { list-style: none; display: grid; gap: 14px; }
+  .feat-list li { display: flex; gap: 12px; align-items: flex-start; font-size: 15px; }
+  .feat-list li svg { flex: none; margin-top: 3px; color: var(--bj-2); }
+  .step-flow { background: var(--bg-soft); border: 1px solid var(--line); border-radius: var(--radius); padding: 28px; }
+  .step-item { display: flex; gap: 16px; align-items: center; padding: 14px 0; position: relative; }
+  .step-item:not(:last-child)::after { content:""; position:absolute; left: 19px; top: 46px; bottom: -4px; width: 2px; background: linear-gradient(var(--zx), var(--bj-2)); }
+  .step-item .n { width: 38px; height: 38px; border-radius: 50%; background: var(--grad); color:#fff; display:grid; place-items:center; font-weight:700; flex:none; box-shadow: var(--shadow-sm); }
+  .step-item b { display:block; font-size: 16px; }
+  .step-item span { font-size: 13px; color: var(--muted); }
+
+  /* ===== 文兜标匠: 五大困扰 ===== */
+  .pain-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .pain-card { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 26px 22px; transition: transform .25s, box-shadow .25s; }
+  .pain-card:hover { transform: translateY(-6px); box-shadow: var(--shadow); }
+  .pain-card .ic { width: 48px; height: 48px; border-radius: 13px; background: var(--grad-bj); color: #fff; display: grid; place-items: center; margin-bottom: 16px; }
+  .pain-card h3 { font-size: 18px; font-weight: 700; margin-bottom: 10px; }
+  .pain-card p { font-size: 14px; color: var(--muted); }
+  .pain-card .sum { margin-top: 14px; padding-top: 14px; border-top: 1px dashed var(--line); font-size: 14px; font-weight: 700; color: var(--bj); }
+
+  /* 标匠 三步流程 */
+  .flow3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; counter-reset: f; }
+  .flow3 .f { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 28px 24px; position: relative; }
+  .flow3 .f .step-no { font-size: 13px; font-weight: 800; color: var(--bj); letter-spacing: 1px; }
+  .flow3 .f h3 { font-size: 20px; font-weight: 800; margin: 8px 0 10px; }
+  .flow3 .f p { font-size: 14.5px; color: var(--muted); }
+  .flow3 .f .ic { width: 50px; height: 50px; border-radius: 14px; background: var(--bj-soft); color: var(--bj); display: grid; place-items: center; margin-bottom: 16px; }
+
+  /* 标匠 四大能力 */
+  .cap4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+  .cap4 .c { background: var(--bg-soft); border: 1px solid var(--line); border-radius: var(--radius); padding: 26px 22px; transition: all .25s; }
+  .cap4 .c:hover { background:#fff; box-shadow: var(--shadow); transform: translateY(-4px); }
+  .cap4 .c .ic { width: 46px; height: 46px; border-radius: 12px; background: var(--grad-bj); color:#fff; display: grid; place-items: center; margin-bottom: 16px; }
+  .cap4 .c h3 { font-size: 17px; font-weight: 700; margin-bottom: 8px; }
+  .cap4 .c p { font-size: 14px; color: var(--muted); }
+
+  /* 标匠 三大差异化 VS */
+  .vs-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 20px; }
+  .vs-card { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+  .vs-card .vs-head { padding: 18px 22px; font-weight: 700; font-size: 16px; background: var(--bg-soft); border-bottom: 1px solid var(--line); }
+  .vs-card .row { padding: 16px 22px; display: flex; gap: 12px; align-items: flex-start; font-size: 14px; }
+  .vs-card .row.gen { background: #FEF2F2; }
+  .vs-card .row.bj { background: #F0FDFA; }
+  .vs-card .row .lab { font-size: 12px; font-weight: 700; flex: none; width: 64px; padding-top: 2px; }
+  .vs-card .row.gen .lab { color: #EF4444; }
+  .vs-card .row.bj .lab { color: var(--bj); }
+
+  /* ===== COMPARISON TABLE ===== */
+  .cmp-wrap { overflow-x: auto; border-radius: var(--radius); border: 1px solid var(--line); box-shadow: var(--shadow-sm); }
+  table.cmp { width: 100%; border-collapse: collapse; min-width: 860px; background: #fff; }
+  table.cmp th, table.cmp td { padding: 16px 18px; text-align: left; border-bottom: 1px solid var(--line); font-size: 14px; vertical-align: top; }
+  table.cmp thead th { background: var(--ink); color: #fff; font-weight: 700; font-size: 14px; position: sticky; top: 0; }
+  table.cmp thead th:first-child { border-radius: 0; }
+  table.cmp tbody th { font-weight: 700; color: var(--ink-2); background: var(--bg-soft); white-space: nowrap; }
+  table.cmp td .yes { color: var(--bj); font-weight: 700; }
+  table.cmp td .no { color: var(--muted-2); }
+  table.cmp .vcol-zx { border-left: 3px solid var(--zx); }
+  table.cmp .vcol-bj { border-left: 3px solid var(--bj); }
+  table.cmp tbody tr:hover td, table.cmp tbody tr:hover th { background: #F8FAFF; }
+
+  /* AI BAND */
+  .ai-band { background: linear-gradient(120deg, #312E81 0%, #4338CA 50%, #0E7490 100%); color:#fff; border-radius: 28px; padding: 60px; position: relative; overflow: hidden; }
+  .ai-band::before { content:""; position:absolute; inset:0; background: radial-gradient(600px 300px at 85% 20%, rgba(103,232,249,.25), transparent 60%); }
+  .ai-inner { position: relative; z-index:2; display:grid; grid-template-columns: 1.2fr 1fr; gap: 40px; align-items:center; }
+  .ai-band .eyebrow { color: #A5B4FC; }
+  .ai-band h2 { font-size: clamp(26px,3vw,38px); font-weight: 800; }
+  .ai-band p { color: #C7D2FE; margin-top: 14px; font-size: 16px; }
+  .ai-chips { display:flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
+  .ai-chips span { background: rgba(255,255,255,.12); border:1px solid rgba(255,255,255,.2); padding: 8px 16px; border-radius: 999px; font-size: 14px; font-weight: 500; }
+  .ai-stat { display:grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  .ai-stat .box { background: rgba(255,255,255,.10); border:1px solid rgba(255,255,255,.18); border-radius: 16px; padding: 22px; }
+  .ai-stat .box b { font-size: 30px; font-weight: 800; display:block; }
+  .ai-stat .box span { font-size: 13px; color:#C7D2FE; }
+
+  /* DEPLOYMENT */
+  .deploy-grid { display:grid; grid-template-columns: 1fr 1fr; gap: 26px; }
+  .deploy-card { border-radius: var(--radius); padding: 36px; border: 1.5px solid var(--line); background:#fff; position: relative; transition: transform .25s, box-shadow .25s; }
+  .deploy-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); }
+  .deploy-card.feature { background: var(--grad); color:#fff; border-color: transparent; }
+  .deploy-card .badge { position:absolute; top: 24px; right: 24px; font-size: 12px; font-weight: 700; padding: 5px 12px; border-radius: 999px; background: rgba(255,255,255,.18); }
+  .deploy-card h3 { font-size: 24px; font-weight: 800; margin-bottom: 8px; }
+  .deploy-card .desc { font-size: 15px; opacity: .9; margin-bottom: 22px; }
+  .deploy-card ul { list-style:none; display:grid; gap: 13px; margin-bottom: 26px; }
+  .deploy-card ul li { display:flex; gap: 11px; align-items:flex-start; font-size: 15px; }
+  .deploy-card ul li svg { flex:none; margin-top: 3px; }
+
+  /* PRIVATE DETAIL */
+  .priv-grid { display:grid; grid-template-columns: repeat(4,1fr); gap: 22px; }
+  .priv-card { background: var(--bg-soft); border:1px solid var(--line); border-radius: var(--radius); padding: 26px 22px; transition: all .25s; }
+  .priv-card:hover { background:#fff; box-shadow: var(--shadow); transform: translateY(-4px); }
+  .priv-card .ic { width:46px;height:46px;border-radius:12px;background:var(--grad);color:#fff;display:grid;place-items:center;margin-bottom:16px; }
+  .priv-card h3 { font-size: 17px; font-weight: 700; margin-bottom: 8px; }
+  .priv-card p { font-size: 14px; color: var(--muted); }
+
+  /* TESTIMONIALS */
+  .quote-grid { display:grid; grid-template-columns: repeat(3,1fr); gap: 22px; }
+  .quote-card { background:#fff; border:1px solid var(--line); border-radius: var(--radius); padding: 28px; box-shadow: var(--shadow-sm); }
+  .quote-card .stars { color: #FBBF24; font-size: 16px; letter-spacing: 2px; margin-bottom: 14px; }
+  .quote-card p { font-size: 15px; color: var(--ink-2); margin-bottom: 18px; }
+  .quote-card .who { display:flex; align-items:center; gap: 12px; }
+  .quote-card .av { width:42px;height:42px;border-radius:50%;background:var(--grad);color:#fff;display:grid;place-items:center;font-weight:700; }
+  .quote-card .who b { font-size: 14px; display:block; }
+  .quote-card .who span { font-size: 12px; color: var(--muted); }
+  .logos { display:flex; flex-wrap:wrap; gap: 14px; justify-content:center; margin-top: 50px; }
+  .logo-pill { background: var(--bg-soft); border:1px solid var(--line); border-radius: 12px; padding: 12px 22px; font-weight: 700; color: var(--muted); font-size: 14px; }
+
+  /* CTA */
+  .cta-band { background: var(--grad); border-radius: 28px; padding: 64px 50px; text-align:center; color:#fff; position:relative; overflow:hidden; }
+  .cta-band::before { content:""; position:absolute; inset:0; background: radial-gradient(500px 250px at 15% 20%, rgba(255,255,255,.18), transparent 60%); }
+  .cta-band h2 { font-size: clamp(26px,3.2vw,38px); font-weight:800; position:relative; }
+  .cta-band p { margin: 14px 0 30px; opacity:.92; font-size:16px; position:relative; }
+  .cta-actions { display:flex; gap:14px; justify-content:center; flex-wrap:wrap; position:relative; }
+
+  /* FOOTER */
+  footer { background: var(--ink); color: #CBD5E1; padding: 64px 0 30px; }
+  .foot-grid { display:grid; grid-template-columns: 1.6fr 1fr 1fr 1.4fr; gap: 36px; }
+  footer .logo { color:#fff; }
+  footer .about p { font-size: 14px; color:#94A3B8; margin-top: 16px; max-width: 320px; }
+  footer h4 { color:#fff; font-size: 15px; margin-bottom: 16px; }
+  footer ul { list-style:none; display:grid; gap: 11px; }
+  footer ul a { font-size: 14px; color:#94A3B8; transition: color .2s; }
+  footer ul a:hover { color:#A5B4FC; }
+  .foot-contact p { font-size: 14px; color:#94A3B8; margin-bottom: 10px; display:flex; gap:8px; align-items:center; }
+  .foot-bottom { border-top: 1px solid rgba(255,255,255,.10); margin-top: 44px; padding-top: 22px; display:flex; justify-content:space-between; flex-wrap:wrap; gap: 10px; font-size: 13px; color:#64748B; }
+
+  /* REVEAL */
+  .reveal { opacity: 0; transform: translateY(28px); transition: opacity .7s ease, transform .7s ease; }
+  .reveal.in { opacity: 1; transform: none; }
+
+  @media (max-width: 980px) {
+    .hero-grid, .mod-content, .ai-inner, .deploy-grid { grid-template-columns: 1fr; }
+    .matrix { grid-template-columns: repeat(2,1fr); }
+    .cap4, .priv-grid, .pain-grid, .flow3, .vs-grid, .quote-grid { grid-template-columns: repeat(2,1fr); }
+    .stats-grid { grid-template-columns: repeat(3,1fr); gap: 26px 14px; }
+    .stats-grid .s:nth-child(3)::after { display:none; }
+    .foot-grid { grid-template-columns: 1fr 1fr; }
+    .ai-band { padding: 40px 28px; }
+    .cta-band { padding: 48px 26px; }
+  }
+  @media (max-width: 680px) {
+    .nav-links { display: none; }
+    .nav-cta .btn-ghost { display: none; }
+    .menu-toggle { display: block; }
+    .matrix, .cap4, .priv-grid, .pain-grid, .flow3, .vs-grid, .quote-grid, .foot-grid, .stats-grid { grid-template-columns: 1fr; }
+    .hero { padding: 120px 0 70px; }
+    .hero-visual { grid-template-columns: 1fr; }
+    .series { padding: 24px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<header class="nav" id="nav">
+  <div class="nav-inner">
+    <a href="#top" class="logo">
+      <span class="mark">文</span>
+      <span>文兜<span class="sub">WENDOC AI</span></span>
+    </a>
+    <nav class="nav-links">
+      <a href="#matrix">产品矩阵</a>
+      <a href="#zhixie">文兜智写</a>
+      <a href="#biajiang">文兜标匠</a>
+      <a href="#compare">版本对比</a>
+      <a href="#deploy">部署方案</a>
+      <a href="#voice">客户口碑</a>
+    </nav>
+    <div class="nav-cta">
+      <a href="#deploy" class="btn-ghost btn">私有化咨询</a>
+      <a href="#cta" class="btn btn-primary">免费试用</a>
+    </div>
+    <button class="menu-toggle" aria-label="menu" onclick="document.querySelector('.nav-links').style.display='flex'">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div class="hero-copy reveal">
+        <span class="pill"><span class="dot"></span>AI 编标全矩阵 · 从写标书，到拿分数</span>
+        <h1>文兜 AI 编标平台<br/><span class="grad-text">四款产品，覆盖个人到行业</span></h1>
+        <p class="lead"><b>文兜智写</b> 帮你高效写出标书，<b>文兜标匠</b> 专攻 AI 智能评标适配——让你的标书被 AI 读懂、被评委打分。</p>
+        <div class="hero-actions">
+          <a href="#matrix" class="btn btn-primary">查看四大版本
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+          <a href="#compare" class="btn btn-ghost">版本对比</a>
+        </div>
+        <div class="hero-meta">
+          <div class="m"><b>100万+</b><span>行业资料库</span></div>
+          <div class="m"><b>32省694市</b><span>政策实时同步</span></div>
+          <div class="m"><b>15万+</b><span>用户亲测好评</span></div>
+        </div>
+      </div>
+
+      <div class="hero-visual reveal">
+        <div class="hv-card zx">
+          <span class="tag">文兜智写</span>
+          <h4>高效写标书</h4>
+          <p>标书生成 · 标书检查 · 知识库</p>
+          <div class="mini"><span>标准版</span><span>企业版</span></div>
+        </div>
+        <div class="hv-card bj">
+          <span class="tag">文兜标匠</span>
+          <h4>适配 AI 评标</h4>
+          <p>评分点对齐 · 机器友好排版</p>
+          <div class="mini"><span>专业版</span><span>行业版</span></div>
+        </div>
+        <div class="hv-card zx" style="grid-column:1/3; border-top-color:var(--zx);">
+          <span class="tag" style="background:var(--zx-soft);color:var(--zx);">核心定位</span>
+          <h4>写得好，更要被读懂、被打分</h4>
+          <p>智写解决"写得快、写得全"，标匠解决"机器读得懂、评分对得上"——双线协同，覆盖投标全流程。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section class="stats">
+  <div class="wrap">
+    <div class="stats-grid reveal">
+      <div class="s"><b>10年</b><span>深耕招投标领域</span></div>
+      <div class="s"><b>100万+</b><span>服务用户规模</span></div>
+      <div class="s"><b>100万+</b><span>行业资料沉淀</span></div>
+      <div class="s"><b>32省694市</b><span>政策实时同步</span></div>
+      <div class="s"><b>15万+</b><span>用户亲测好评</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PRODUCT MATRIX (4 VERSIONS) ===== -->
+<section class="block" id="matrix">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">产品矩阵 · 四大版本</span>
+      <h2>AI 编标，总有一款适合你</h2>
+      <p>从个人投标人到行业供应商，从云端 SaaS 到内网私有化，文兜覆盖全场景编标需求。</p>
+    </div>
+    <div class="matrix">
+      <!-- 1 智写标准版 -->
+      <div class="ver-card zx reveal">
+        <span class="line-tag">文兜智写</span>
+        <h3>标准版（个人版）</h3>
+        <div class="role">个人 AI 标书编写 · SaaS 云端</div>
+        <div class="hl">开箱即写，一个人也能 10 分钟出初稿</div>
+        <ul>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>标书生成四步流程</li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>标书检查 / 否决条款审查</li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>公共知识库与模板</li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>浏览器 / 客户端即用</li>
+        </ul>
+        <div class="deploy-pill">📦 部署：SaaS 云端</div>
+        <div class="vbtn"><a href="#cta" class="btn" style="width:100%;justify-content:center;color:#fff;">免费试用</a></div>
+      </div>
+
+      <!-- 2 智写企业版 -->
+      <div class="ver-card zx reveal">
+        <span class="line-tag">文兜智写</span>
+        <h3>企业版</h3>
+        <div class="role">企业私有化标书平台 · 团队协同</div>
+        <div class="hl">数据不出企业，信创等保全满足</div>
+        <ul>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>标书生成 / 检查 / 知识库</li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>多人协同与权限治理</li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>私有化部署 · 信创适配</li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>定制知识库与本地化细则</li>
+        </ul>
+        <div class="deploy-pill">🔒 部署：私有化 / 内网</div>
+        <div class="vbtn"><a href="#deploy" class="btn" style="width:100%;justify-content:center;color:#fff;">预约部署</a></div>
+      </div>
+
+      <!-- 3 标匠专业版 -->
+      <div class="ver-card bj reveal">
+        <span class="line-tag">文兜标匠</span>
+        <h3>专业版</h3>
+        <div class="role">AI 评标适配专用工具 · 专业编标</div>
+        <div class="hl">专攻智能评标，让标书被 AI 读懂</div>
+        <ul>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>评分点精准对齐</li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>标准应答式表述</li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>机器友好结构化排版</li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>标准化方案生成引擎</li>
+        </ul>
+        <div class="deploy-pill">📦 部署：SaaS / 私有</div>
+        <div class="vbtn"><a href="#biajiang" class="btn" style="width:100%;justify-content:center;color:#fff;">了解详情</a></div>
+      </div>
+
+      <!-- 4 标匠行业版 -->
+      <div class="ver-card bj reveal">
+        <span class="line-tag">文兜标匠</span>
+        <h3>行业版</h3>
+        <div class="role">行业深度适配 · 政采/工程/服务</div>
+        <div class="hl">内置各行业技术标要件，真正懂行</div>
+        <ul>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>专业版全部能力</li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>行业方案要件库</li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>全国评标政策同步</li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>属地化评审标准适配</li>
+        </ul>
+        <div class="deploy-pill">🏛 部署：行业云 / 私有</div>
+        <div class="vbtn"><a href="#deploy" class="btn" style="width:100%;justify-content:center;color:#fff;">预约咨询</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 文兜智写 ===== -->
+<section class="block" id="zhixie" style="background:var(--bg-soft);">
+  <div class="wrap">
+    <div class="series zx reveal">
+      <div class="badge">
+        <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4z"/></svg>
+      </div>
+      <div>
+        <h3>文兜智写 · 智慧化标书编写平台</h3>
+        <p>简单 3 步操作，10 分钟完成 10 万字投标方案。覆盖标书生成、标书检查、知识库三大模块，让中标从繁琐到简单。</p>
+      </div>
+    </div>
+
+    <div class="mod-tabs reveal">
+      <button class="mod-tab active" data-tab="gen">标书生成</button>
+      <button class="mod-tab" data-tab="check">标书检查</button>
+      <button class="mod-tab" data-tab="kb">公共知识库</button>
+    </div>
+
+    <div class="mod-panel active" id="gen">
+      <div class="mod-content">
+        <div class="text">
+          <h3>四步流程，自动产出高质量标书</h3>
+          <p>上传招标文件，AI 自动解析要点并驱动四步生成流程，告别从零起步的焦虑。</p>
+          <ul class="feat-list">
+            <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>招标解析：自动提取资质要求、评分办法与关键节点</li>
+            <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>暗标模式适配：宋体四号、1.5 倍行距等规范一键套用</li>
+            <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>BIM 专项：识别需求自动新增 BIM 专项章节</li>
+            <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>业绩与报价：商务标数据自动填充与校验</li>
+          </ul>
+        </div>
+        <div class="step-flow">
+          <div class="step-item"><span class="n">1</span><div><b>招标解析</b><span>提取资质、评分项、废标条款</span></div></div>
+          <div class="step-item"><span class="n">2</span><div><b>资格审查</b><span>资格符合性逐项核验</span></div></div>
+          <div class="step-item"><span class="n">3</span><div><b>技术标</b><span>按评分点智能撰写技术方案</span></div></div>
+          <div class="step-item"><span class="n">4</span><div><b>商务标</b><span>报价策略与业绩材料生成</span></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="mod-panel" id="check">
+      <div class="mod-content">
+        <div class="text">
+          <h3>对标评标办法，五大维度否决项审查</h3>
+          <p>提交前自动体检，逐条比对评标细则，把废标风险消灭在投递之前。</p>
+          <ul class="feat-list">
+            <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>形式评审：签字盖章、装订、页码规范性</li>
+            <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>资格评审：资质证书、业绩门槛符合性</li>
+            <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>响应性评审：实质性条款逐条响应</li>
+            <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>报价评审：算术性、低于成本预警</li>
+            <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>加分项核查：漏项与证明材料缺失提醒</li>
+          </ul>
+        </div>
+        <div class="step-flow">
+          <div class="step-item"><span class="n">✓</span><div><b>形式评审</b><span>装订、签章、格式合规</span></div></div>
+          <div class="step-item"><span class="n">✓</span><div><b>资格评审</b><span>资质与业绩门槛</span></div></div>
+          <div class="step-item"><span class="n">✓</span><div><b>响应性评审</b><span>实质性条款响应</span></div></div>
+          <div class="step-item"><span class="n">✓</span><div><b>报价 / 加分评审</b><span>算术性与漏项核查</span></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="mod-panel" id="kb">
+      <div class="mod-content">
+        <div class="text">
+          <h3>企业知识沉淀，越用越聪明</h3>
+          <p>内置公共知识库与企业私有库，复用历史标书、业绩、技术方案，让每一次投标都站在过去的肩膀上。</p>
+          <ul class="feat-list">
+            <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>本地化知识：内置区域评标细则与政策库</li>
+            <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>企业私有库：业绩、人员、证书集中管理</li>
+            <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>模板复用：成熟章节一键调用</li>
+            <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>权限管理：按角色控制知识可见范围</li>
+          </ul>
+        </div>
+        <div class="step-flow">
+          <div class="step-item"><span class="n">库</span><div><b>公共知识库</b><span>政策、标准、范本实时更新</span></div></div>
+          <div class="step-item"><span class="n">库</span><div><b>企业知识库</b><span>业绩证书与历史标书沉淀</span></div></div>
+          <div class="step-item"><span class="n">库</span><div><b>智能检索</b><span>语义匹配快速定位素材</span></div></div>
+          <div class="step-item"><span class="n">库</span><div><b>协同复用</b><span>团队共享、版本可控</span></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 文兜标匠 ===== -->
+<section class="block" id="biajiang">
+  <div class="wrap">
+    <div class="series bj reveal">
+      <div class="badge">
+        <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M9 12l2 2 4-4M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/></svg>
+      </div>
+      <div>
+        <h3>文兜标匠 · AI 评标时代专用编标工具</h3>
+        <p>一站式适配智能评标：从写标书，到拿分数。专为 AI + 人工双重评审打造，让你的标书被 AI 读懂。</p>
+      </div>
+    </div>
+
+    <!-- 五大困扰 -->
+    <div class="section-head reveal" style="margin-bottom:40px;">
+      <span class="eyebrow" style="color:var(--bj);">AI 评标带来新的失分困扰</span>
+      <h2>不是写不好，是它根本没读到</h2>
+    </div>
+    <div class="pain-grid" style="margin-bottom:64px;">
+      <div class="pain-card reveal">
+        <div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M9.1 9a3 3 0 015.8 1c0 2-3 3-3 3M12 17h.01"/></svg></div>
+        <h3>评标规则陌生</h3>
+        <p>不懂 AI 打分逻辑，极易触碰扣分条款；评审规则各地不同，不断更新难以适配。</p>
+        <div class="sum">不是写不好，是不知道按什么规则写</div>
+      </div>
+      <div class="pain-card reveal">
+        <div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg></div>
+        <h3>语义匹配模糊</h3>
+        <p>传统思维按经验写标书，随意替换招标原文关键词；模板套话堆砌，关键响应不够。</p>
+        <div class="sum">不是内容不全，是机器识别不到有效应答</div>
+      </div>
+      <div class="pain-card reveal">
+        <div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h10"/></svg></div>
+        <h3>文档结构硬伤</h3>
+        <p>目录层级混乱、编号不连续、没有对应评分、没有结构化标签，AI 索引树断链。</p>
+        <div class="sum">不是写得不好，是它根本没读到</div>
+      </div>
+      <div class="pain-card reveal">
+        <div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M12 9v4M12 17h.01M10.3 3.9L1.8 18a2 2 0 001.7 3h17a2 2 0 001.7-3L13.7 3.9a2 2 0 00-3.4 0z"/></svg></div>
+        <h3>全文逻辑冲突</h3>
+        <p>前后参数不一致、业绩数据冲突、服务周期矛盾、资质描述不统一。</p>
+        <div class="sum">不是方案不实，是前后对不上</div>
+      </div>
+      <div class="pain-card reveal">
+        <div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8zM12 15a3 3 0 100-6 3 3 0 000 6z"/></svg></div>
+        <h3>人工自查难辨</h3>
+        <p>传统人工审核效率低、漏判多，肉眼难以模拟 AI 检索匹配逻辑。</p>
+        <div class="sum">不是没检查，是根本查不到点上</div>
+      </div>
+      <div class="pain-card reveal" style="background:var(--grad-bj);color:#fff;border:none;">
+        <div class="ic" style="background:rgba(255,255,255,.18);"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg></div>
+        <h3 style="color:#fff;">文兜标匠解法</h3>
+        <p style="color:rgba(255,255,255,.92);">三步流程 + 四大能力，让每一章都绑定评分条款、每一句都机器可读。</p>
+        <div class="sum" style="color:#fff;border-top-color:rgba(255,255,255,.3);">让你的标书，被 AI 读懂</div>
+      </div>
+    </div>
+
+    <!-- 三步流程 -->
+    <div class="section-head reveal" style="margin-bottom:40px;">
+      <span class="eyebrow" style="color:var(--bj);">三步流程，精准对齐 AI 评分点</span>
+      <h2>从招标解析到高分导出</h2>
+    </div>
+    <div class="flow3 reveal" style="margin-bottom:64px;">
+      <div class="f">
+        <div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M17 8l-5-5-5 5M12 3v12"/></svg></div>
+        <div class="step-no">STEP 1</div>
+        <h3>上传招标文件</h3>
+        <p>智能解析招标文件，自动提取资格条件、评分细则、废标风险、材料清单等。</p>
+      </div>
+      <div class="f">
+        <div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4z"/></svg></div>
+        <div class="step-no">STEP 2</div>
+        <h3>逐条对标生成</h3>
+        <p>一键生成标书，围绕采购需求、技术指标、服务要求完整响应。</p>
+      </div>
+      <div class="f">
+        <div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg></div>
+        <div class="step-no">STEP 3</div>
+        <h3>高分方案导出</h3>
+        <p>统一标准化导出，规范编号、标题层级，规避 AI 识别盲区。</p>
+      </div>
+    </div>
+
+    <!-- 四大核心能力 -->
+    <div class="section-head reveal" style="margin-bottom:40px;">
+      <span class="eyebrow" style="color:var(--bj);">专为 AI + 人工双重评审打造 · 四大核心能力</span>
+      <h2>机器友好，评委省心</h2>
+    </div>
+    <div class="cap4 reveal" style="margin-bottom:64px;">
+      <div class="c">
+        <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M9 11l3 3L22 4M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg></div>
+        <h3>评分点精准对齐</h3>
+        <p>每一章绑定招标文件对应评分条款，机器、评委快速匹配，杜绝漏项丢分。</p>
+      </div>
+      <div class="c">
+        <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h10"/></svg></div>
+        <h3>标准应答式表述</h3>
+        <p>统一规范句式："依据招标文件第 X 条要求，本方案……"，清晰标注响应动作。</p>
+      </div>
+      <div class="c">
+        <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h10M3 6h.01M3 12h.01M3 18h.01"/></svg></div>
+        <h3>机器友好结构化排版</h3>
+        <p>统一编号、规范标题层级，关键信息不埋在长段落或图片里，逐条避开识别盲区。</p>
+      </div>
+      <div class="c">
+        <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M12 2l3 7h7l-5.5 4 2 7L12 17l-6.5 3 2-7L2 9h7z"/></svg></div>
+        <h3>标准化方案生成引擎</h3>
+        <p>内置各行业技术标必备方案要件，非通用模板套皮，真正懂行。</p>
+      </div>
+    </div>
+
+    <!-- 三大差异化 VS -->
+    <div class="section-head reveal" style="margin-bottom:40px;">
+      <span class="eyebrow" style="color:var(--bj);">和普通智能标书工具相比 · 三大差异化优势</span>
+      <h2>我们对标的是"得分"，不是"速度"</h2>
+    </div>
+    <div class="vs-grid reveal">
+      <div class="vs-card">
+        <div class="vs-head">价值逻辑不同</div>
+        <div class="row gen"><span class="lab">通用工具</span><span>仅提升写作速度，不考虑智能评标打分规则</span></div>
+        <div class="row bj"><span class="lab">文兜标匠</span><span>核心目标对标评标得分，解决 AI 识别、评分匹配核心问题</span></div>
+      </div>
+      <div class="vs-card">
+        <div class="vs-head">评审适配不同</div>
+        <div class="row gen"><span class="lab">通用工具</span><span>仅适配人工审阅，未针对智能评标做专项优化</span></div>
+        <div class="row bj"><span class="lab">文兜标匠</span><span>围绕 AI + 人工双评审标准搭建，精准匹配机器解析逻辑</span></div>
+      </div>
+      <div class="vs-card">
+        <div class="vs-head">更新覆盖不同</div>
+        <div class="row gen"><span class="lab">通用工具</span><span>固定一套模板规则，无法同步各地新规</span></div>
+        <div class="row bj"><span class="lab">文兜标匠</span><span>实时跟进全国评标政策动态，适配全国各省市评审标准</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== COMPARISON TABLE ===== -->
+<section class="block" id="compare" style="background:var(--bg-soft);">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">版本对比</span>
+      <h2>四大版本，一图看懂怎么选</h2>
+      <p>从个人投标到行业深度适配，按需选择最适合的文兜产品。</p>
+    </div>
+    <div class="cmp-wrap reveal">
+      <table class="cmp">
+        <thead>
+          <tr>
+            <th>对比维度</th>
+            <th class="vcol-zx">文兜智写 标准版</th>
+            <th class="vcol-zx">文兜智写 企业版</th>
+            <th class="vcol-bj">文兜标匠 专业版</th>
+            <th class="vcol-bj">文兜标匠 行业版</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th>产品定位</th>
+            <td>个人 AI 标书编写</td>
+            <td>企业私有化标书平台</td>
+            <td>AI 评标适配专用工具</td>
+            <td>行业深度适配编标</td>
+          </tr>
+          <tr>
+            <th>核心目标</th>
+            <td>写得快、写得全</td>
+            <td>团队协同 + 安全合规</td>
+            <td>被 AI 读懂、对上评分</td>
+            <td>行业懂行 + 政策同步</td>
+          </tr>
+          <tr>
+            <th>部署形态</th>
+            <td>SaaS 云端</td>
+            <td>私有化 / 内网</td>
+            <td>SaaS / 私有</td>
+            <td>行业云 / 私有</td>
+          </tr>
+          <tr>
+            <th>标书生成四步</th>
+            <td><span class="yes">✓</span></td>
+            <td><span class="yes">✓</span></td>
+            <td><span class="yes">✓</span></td>
+            <td><span class="yes">✓</span></td>
+          </tr>
+          <tr>
+            <th>标书检查 / 否决审查</th>
+            <td><span class="yes">✓</span></td>
+            <td><span class="yes">✓</span></td>
+            <td><span class="yes">✓</span></td>
+            <td><span class="yes">✓</span></td>
+          </tr>
+          <tr>
+            <th>评分点精准对齐</th>
+            <td><span class="no">—</span></td>
+            <td><span class="no">—</span></td>
+            <td><span class="yes">✓ 核心</span></td>
+            <td><span class="yes">✓ 核心</span></td>
+          </tr>
+          <tr>
+            <th>机器友好结构化排版</th>
+            <td><span class="no">—</span></td>
+            <td><span class="no">—</span></td>
+            <td><span class="yes">✓</span></td>
+            <td><span class="yes">✓</span></td>
+          </tr>
+          <tr>
+            <th>信创 / 等保适配</th>
+            <td><span class="no">—</span></td>
+            <td><span class="yes">✓</span></td>
+            <td><span class="no">可选</span></td>
+            <td><span class="yes">✓</span></td>
+          </tr>
+          <tr>
+            <th>多人协同 / 权限</th>
+            <td><span class="no">—</span></td>
+            <td><span class="yes">✓</span></td>
+            <td><span class="no">—</span></td>
+            <td><span class="yes">✓</span></td>
+          </tr>
+          <tr>
+            <th>行业方案要件库</th>
+            <td><span class="no">—</span></td>
+            <td><span class="no">—</span></td>
+            <td><span class="no">基础</span></td>
+            <td><span class="yes">✓ 深度</span></td>
+          </tr>
+          <tr>
+            <th>全国政策同步</th>
+            <td><span class="yes">✓</span></td>
+            <td><span class="yes">✓</span></td>
+            <td><span class="yes">✓</span></td>
+            <td><span class="yes">✓ 强化</span></td>
+          </tr>
+          <tr>
+            <th>适用人群</th>
+            <td>个人 / 自由投标人</td>
+            <td>集团 / 国企 / 涉密</td>
+            <td>标书专员 / 代写机构</td>
+            <td>政采 / 工程 / 服务供应商</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- AI BAND -->
+<section class="block" id="ai">
+  <div class="wrap">
+    <div class="ai-band reveal">
+      <div class="ai-inner">
+        <div>
+          <span class="eyebrow">更懂投标人的 AI</span>
+          <h2>把十年招投标经验，训练进每一个标书</h2>
+          <p>不是通用大模型套壳，而是面向招标投标场景深度训练的专用 AI。懂评分办法、懂废标条款、懂行业话术，更懂智能评标的识别逻辑。</p>
+          <div class="ai-chips">
+            <span>招标解析</span><span>资格审查</span><span>技术标生成</span><span>商务标生成</span><span>否决条款审查</span><span>暗标规范</span><span>评分点对齐</span><span>机器友好排版</span>
+          </div>
+        </div>
+        <div class="ai-stat">
+          <div class="box"><b>10万字</b><span>单标书生成体量</span></div>
+          <div class="box"><b>10分钟</b><span>平均成稿时间</span></div>
+          <div class="box"><b>100+</b><span>小版本持续优化</span></div>
+          <div class="box"><b>5代</b><span>算法迭代进化</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DEPLOYMENT -->
+<section class="block" id="deploy" style="background:var(--bg-soft);">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">部署方案</span>
+      <h2>企业云部署 · 私有化定制部署</h2>
+      <p>无论你是轻量起步的投标团队，还是强合规要求的集团客户，都有合适的形态。</p>
+    </div>
+    <div class="deploy-grid">
+      <div class="deploy-card reveal">
+        <h3>企业云部署</h3>
+        <p class="desc">开箱即用的 SaaS 云端版本，注册即用，无需运维，按席位灵活开通。</p>
+        <ul>
+          <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#14B8A6" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>免安装、免运维，浏览器/客户端即用</li>
+          <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#14B8A6" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>知识库与政策实时云端同步</li>
+          <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#14B8A6" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>多人在线协作，进度实时可见</li>
+          <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#14B8A6" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>按团队规模弹性扩容</li>
+        </ul>
+        <div class="price" style="font-size:14px;margin-bottom:22px;color:var(--muted);">适合 <b style="color:var(--ink);font-size:18px;">中小投标团队</b> · 快速起步</div>
+        <a href="#cta" class="btn btn-ghost">免费试用</a>
+      </div>
+
+      <div class="deploy-card feature reveal">
+        <span class="badge">智写企业版 / 标匠行业版</span>
+        <h3>私有化定制部署</h3>
+        <p class="desc">部署在企业自有内网/机房，数据与模型完全私有，满足信创与等保合规要求。</p>
+        <ul>
+          <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#A5F3FC" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>数据不出企业，全链路私有化</li>
+          <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#A5F3FC" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>信创适配：国产芯片 / 操作系统 / 数据库</li>
+          <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#A5F3FC" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>等保合规，安全审计可追溯</li>
+          <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#A5F3FC" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>定制知识库与本地化评标细则</li>
+        </ul>
+        <div class="price" style="font-size:14px;margin-bottom:22px;color:rgba(255,255,255,.85);">适合 <b style="font-size:18px;">集团 / 国企 / 涉密单位</b></div>
+        <a href="#private" class="btn btn-light">预约私有化咨询</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRIVATE DETAIL -->
+<section class="block" id="private">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">智写企业版 / 标匠行业版 · 私有化部署</span>
+      <h2>把 AI 编标能力，装进你的内网</h2>
+      <p>从数据安全到信创适配，从定制开发到驻场服务，企业级交付全程护航。</p>
+    </div>
+    <div class="priv-grid">
+      <div class="priv-card reveal"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M12 2l8 4v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg></div><h3>数据安全</h3><p>标书、业绩、证书等企业核心数据全部留存内网，物理隔离，杜绝外泄。</p></div>
+      <div class="priv-card reveal"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg></div><h3>信创适配</h3><p>兼容国产 CPU、操作系统与数据库，满足党政机关及国企信创采购要求。</p></div>
+      <div class="priv-card reveal"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M9 12l2 2 4-4M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/></svg></div><h3>等保合规</h3><p>支持等保三级建设要求，提供完整安全审计、权限分级与操作留痕。</p></div>
+      <div class="priv-card reveal"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4z"/></svg></div><h3>定制开发</h3><p>按企业评标办法与业务模板定制知识库、章节结构与生成规则。</p></div>
+      <div class="priv-card reveal"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2M9 11a4 4 0 100-8 4 4 0 000 8zM23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg></div><h3>本地化细则</h3><p>内置区域评标办法与否决条款库，贴合本地化评审口径。</p></div>
+      <div class="priv-card reveal"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z"/></svg></div><h3>内网部署</h3><p>支持纯离线内网环境运行，无外网依赖，适配涉密与内网办公。</p></div>
+      <div class="priv-card reveal"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg></div><h3>权限治理</h3><p>按部门、角色、项目细粒度管控知识可见与编辑权限。</p></div>
+      <div class="priv-card reveal"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M22 11.08V12a10 10 0 11-5.93-9.14M22 4L12 14.01l-3-3"/></svg></div><h3>驻场服务</h3><p>提供部署实施、培训赋能与持续运维，保障平稳落地。</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="block" id="voice" style="background:var(--bg-soft);">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">用户信赖 · 口碑见证</span>
+      <h2>超 15 万用户亲测好评</h2>
+      <p>与行业名企携手共进，口碑见证真实力。</p>
+    </div>
+    <div class="quote-grid">
+      <div class="quote-card reveal">
+        <div class="stars">★★★★★</div>
+        <p>"以前一个标书要熬好几个通宵，现在用文兜智写四步流程，半天就能出初稿，检查模块还帮我们拦下了漏盖章的低级错误。"</p>
+        <div class="who"><span class="av">投</span><div><b>某建筑集团 投标主管</b><span>工程建设行业</span></div></div>
+      </div>
+      <div class="quote-card reveal">
+        <div class="stars">★★★★★</div>
+        <p>"私有化部署之后，我们的业绩和报价数据全留在内网，信创环境也能跑，集团的安全合规要求终于满足了。"</p>
+        <div class="who"><span class="av">信</span><div><b>某国企 信息化负责人</b><span>能源 / 国企</span></div></div>
+      </div>
+      <div class="quote-card reveal">
+        <div class="stars">★★★★★</div>
+        <p>"属地已上智能评标，用文兜标匠做评分点对齐和结构化排版后，废标和隐性失分明显少了，中标率肉眼可见地提升。"</p>
+        <div class="who"><span class="av">中</span><div><b>某政采供应商 投标负责人</b><span>政府采购行业</span></div></div>
+      </div>
+    </div>
+    <div class="logos reveal">
+      <span class="logo-pill">行业名企 A</span>
+      <span class="logo-pill">行业名企 B</span>
+      <span class="logo-pill">行业名企 C</span>
+      <span class="logo-pill">行业名企 D</span>
+      <span class="logo-pill">行业名企 E</span>
+      <span class="logo-pill">行业名企 F</span>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="block" id="cta">
+  <div class="wrap">
+    <div class="cta-band reveal">
+      <h2>AI 评标已至，让你的标书被 AI 读懂</h2>
+      <p>立即免费试用文兜智写 / 文兜标匠，或预约企业私有化部署咨询。</p>
+      <div class="cta-actions">
+        <a href="#" class="btn btn-light">免费试用</a>
+        <a href="#matrix" class="btn" style="background:#fff;color:var(--primary-700);">查看四大版本</a>
+        <a href="#private" class="btn" style="background:rgba(255,255,255,.16);color:#fff;border:1px solid rgba(255,255,255,.4);">私有化咨询</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="about">
+        <a href="#top" class="logo"><span class="mark">文</span><span>文兜<span class="sub">WENDOC AI</span></span></a>
+        <p>安徽文兜企业服务有限公司出品。文兜 AI 编标平台——文兜智写负责高效写标书，文兜标匠专攻 AI 智能评标适配。</p>
+      </div>
+      <div>
+        <h4>文兜智写</h4>
+        <ul>
+          <li><a href="#matrix">标准版（个人版）</a></li>
+          <li><a href="#matrix">企业版</a></li>
+          <li><a href="#zhixie">标书生成 / 检查</a></li>
+          <li><a href="#zhixie">公共知识库</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>文兜标匠</h4>
+        <ul>
+          <li><a href="#matrix">专业版</a></li>
+          <li><a href="#matrix">行业版</a></li>
+          <li><a href="#biajiang">评分点对齐</a></li>
+          <li><a href="#biajiang">机器友好排版</a></li>
+        </ul>
+      </div>
+      <div class="foot-contact">
+        <h4>联系我们</h4>
+        <p>📞 400 991 1877</p>
+        <p>📱 173 3307 0217</p>
+        <p>🕘 周一至周五 9:00 - 17:30</p>
+        <p>📍 安徽省合肥市蜀山区黄山路 459 号吉品荟兰花广场写字楼 6 楼（总部）</p>
+        <p>📍 河北 · 张家口 / 四川 · 成都 / 浙江 · 杭州（分公司）</p>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2023 - 2025 安徽文兜企业服务有限公司 版权所有</span>
+      <span>深耕招投标领域十年 · 服务超百万用户 · 更懂投标人的 AI</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => { nav.classList.toggle('scrolled', window.scrollY > 30); });
+
+  document.querySelectorAll('.mod-tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+      document.querySelectorAll('.mod-tab').forEach(t => t.classList.remove('active'));
+      document.querySelectorAll('.mod-panel').forEach(p => p.classList.remove('active'));
+      tab.classList.add('active');
+      document.getElementById(tab.dataset.tab).classList.add('active');
+    });
+  });
+
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+</body>
+</html>
